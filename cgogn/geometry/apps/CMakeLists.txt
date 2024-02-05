@@ -12,36 +12,45 @@ find_package(cgogn_rendering REQUIRED)
 set(CGOGN_TEST_PREFIX "test_")
 
 
-add_executable(filtering filtering.cpp)
-target_link_libraries(filtering
-	cgogn::core
-	cgogn::ui
-	cgogn::io
-	cgogn::rendering
-	${CMAKE_DL_LIBS}
-)
+#add_executable(filtering filtering.cpp)
+#target_link_libraries(filtering
+#	cgogn::core
+#	cgogn::ui
+#	cgogn::io
+#	cgogn::rendering
+#	${CMAKE_DL_LIBS}
+#)
 
-add_executable(heat_method heat_method.cpp)
-target_link_libraries(heat_method
-	cgogn::core
-	cgogn::ui
-	cgogn::io
-	cgogn::rendering
-	${CMAKE_DL_LIBS}
-)
+#add_executable(heat_method heat_method.cpp)
+#target_link_libraries(heat_method
+#	cgogn::core
+#	cgogn::ui
+#	cgogn::io
+#	cgogn::rendering
+#	${CMAKE_DL_LIBS}
+#)
 
-add_executable(registration registration.cpp)
-target_link_libraries(registration
-	cgogn::core
-	cgogn::ui
-	cgogn::io
-	cgogn::rendering
-	simpleICP
-	${CMAKE_DL_LIBS}
-)
+# add_executable(registration registration.cpp)
+# target_link_libraries(registration
+#	cgogn::core
+#	cgogn::ui
+#	cgogn::io
+#	cgogn::rendering
+#	simpleICP
+#	${CMAKE_DL_LIBS}
+#)
 
-add_executable(constriction constriction.cpp)
-target_link_libraries(constriction
+# add_executable(constriction constriction.cpp)
+# target_link_libraries(constriction
+# 	cgogn::core
+# 	cgogn::ui
+# 	cgogn::io
+# 	cgogn::rendering
+# 	${CMAKE_DL_LIBS}
+# )
+
+add_executable(geonum geonum.cpp)
+target_link_libraries(geonum
 	cgogn::core
 	cgogn::ui
 	cgogn::io
