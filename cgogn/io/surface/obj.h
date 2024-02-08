@@ -55,16 +55,20 @@ bool import_OBJ(MESH& m, const std::string& filename)
 	// read vertices position
 	do
 	{
-		fp >> tag;
-		if (tag == std::string("v"))
-		{
-			surface_data.nb_vertices_++;
-			float64 x = read_double(fp, line);
-			float64 y = read_double(fp, line);
-			float64 z = read_double(fp, line);
-			surface_data.vertex_position_.push_back({x, y, z});
-		}
 		getline_safe(fp, line); // flush line
+        if( !line.empty() )
+        {
+            std::istringstream iss(line);
+            iss >> tag;
+            if (tag == std::string("v"))
+            {
+                surface_data.nb_vertices_++;
+                float64 x = read_double(iss, line);
+                float64 y = read_double(iss, line);
+                float64 z = read_double(iss, line);
+                surface_data.vertex_position_.push_back({x, y, z});
+            }
+        }
 	} while (!fp.eof());
 
 	if (surface_data.nb_vertices_ == 0u)
@@ -81,32 +85,35 @@ bool import_OBJ(MESH& m, const std::string& filename)
 	// uint32 nb_faces = 0;
 	do
 	{
-		fp >> tag;
 		getline_safe(fp, line);
-		if (tag == std::string("f"))
-		{
-			surface_data.nb_faces_++;
-			std::vector<uint32> indices;
-			std::istringstream iss(line);
-			std::string str;
-			while (!iss.eof())
-			{
-				iss >> str;
-				uint32 ind = 0;
-				while ((ind < str.length()) && (str[ind] != '/'))
-					ind++;
-				if (ind > 0)
-				{
-					uint32 index;
-					std::stringstream iss(str.substr(0, ind));
-					iss >> index;
-					indices.push_back(index - 1);
-				}
-			}
-			surface_data.faces_nb_vertices_.push_back(indices.size());
-			surface_data.faces_vertex_indices_.insert(surface_data.faces_vertex_indices_.end(), indices.begin(),
-													  indices.end());
-		}
+        if( !line.empty() )
+        {
+            std::istringstream iss(line);
+            iss >> tag;
+            if (tag == std::string("f"))
+            {
+                surface_data.nb_faces_++;
+                std::vector<uint32> indices;
+                std::string str;
+                while (!iss.eof())
+                {
+                    iss >> str;
+                    uint32 ind = 0;
+                    while ((ind < str.length()) && (str[ind] != '/'))
+                        ind++;
+                    if (ind > 0)
+                    {
+                        uint32 index;
+                        std::stringstream iss(str.substr(0, ind));
+                        iss >> index;
+                        indices.push_back(index - 1);
+                    }
+                }
+                surface_data.faces_nb_vertices_.push_back(indices.size());
+                surface_data.faces_vertex_indices_.insert(surface_data.faces_vertex_indices_.end(), indices.begin(),
+                                                        indices.end());
+            }
+        }
 	} while (!fp.eof());
 
 	if (surface_data.nb_faces_ == 0u)
