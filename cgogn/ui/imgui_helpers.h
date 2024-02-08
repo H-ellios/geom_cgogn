@@ -150,7 +150,7 @@ bool imgui_view_selector(ViewModule* vm, const View* selected, const FUNC& on_ch
 	return false;
 }
 
-bool imgui_colormap_interface(rendering::shader_function::ColorMap::Uniforms& cm, const std::string& label)
+inline bool imgui_colormap_interface(rendering::shader_function::ColorMap::Uniforms& cm, const std::string& label)
 {
 	bool need_update = false;
 	ImGui::TextUnformatted("Colormap:");

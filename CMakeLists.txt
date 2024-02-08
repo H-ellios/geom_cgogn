@@ -220,3 +220,8 @@ endif()
 
 
 unset(CGOGN_SYSTEM_MODULE_PATH)
+
+add_subdirectory(digital_geometry_tps/tp_01/)
+# add_subdirectory(digital_geometry_tps/tp_02/)
+# add_subdirectory(digital_geometry_tps/tp_03/)
+# add_subdirectory(digital_geometry_tps/tp_04/)
