@@ -50,6 +50,7 @@ public:
     using HEdge = Mesh::HalfEdge;
     using Vec3 = cgogn::geometry::Vec3;
     using Mat3 = cgogn::geometry::Mat3;
+    using Scalar = cgogn::geometry::Scalar;
 
 // Data members ----------------------------------------------------------------
 private:
